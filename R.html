@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhul Hijjah Daily Proof Builder</title>
+  <style>
+    :root {
+      --navy: #24374E;
+      --bg: #F7F9FA;
+      --mint: #E1F3E8;
+      --green: #2BAE76;
+      --white: #ffffff;
+      --slate: #64748b;
+      --line: #dbe3ea;
+      --red: #dc2626;
+      --amber: #d97706;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--navy);
+      font-family: Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 18px 45px rgba(36, 55, 78, 0.18);
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      margin: 0;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.82);
+      max-width: 760px;
+      margin: 14px 0 0;
+    }
+
+    .warning {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .progress-box {
+      background: rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .progress-track {
+      height: 12px;
+      background: rgba(255,255,255,0.18);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 700;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: white;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--navy);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--navy);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: white;
+      width: 100%;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 360px;
+      gap: 22px;
+      margin-top: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+
+    .stack { display: grid; gap: 16px; }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .day-btn {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--navy);
+      padding: 12px 8px;
+    }
+
+    .day-btn.active {
+      background: var(--mint);
+      border-color: var(--green);
+    }
+
+    .score-number {
+      font-size: 48px;
+      color: var(--green);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .mini-stat {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 10px 6px;
+    }
+
+    .top-panel {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--line);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .filter-btn.active {
+      background: var(--mint);
+      border-color: var(--green);
+    }
+
+    .task-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .task-card:hover {
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .cat-worship, .cat-longest-dua { background: #ecfdf5; color: #065f46; border-color: #bbf7d0; }
+    .cat-data-science, .cat-study { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .cat-cybersecurity { background: #f5f3ff; color: #6d28d9; border-color: #ddd6fe; }
+    .cat-character { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+    .cat-reflection { background: #f8fafc; color: #334155; border-color: #e2e8f0; }
+    .cat-gratitude { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+
+    .status-pending { background: #f1f5f9; color: #334155; border-color: #e2e8f0; }
+    .status-done { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+    .status-delayed { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .status-missed { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+
+    .task-title {
+      margin: 12px 0 8px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .output-box {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 12px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .submitted-box {
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .task-actions {
+      display: grid;
+      gap: 8px;
+      min-width: 130px;
+      align-content: start;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 12px;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 12px;
+      font: inherit;
+      background: white;
+      color: var(--navy);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(43,174,118,0.14);
+    }
+
+    textarea { min-height: 100px; resize: vertical; }
+
+    .hint-box {
+      background: var(--mint);
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .post-eid-list {
+      margin: 12px 0 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 14px;
+    }
+
+    .post-eid-list li { margin-bottom: 8px; }
+
+    .small-text {
+      color: var(--slate);
+      font-size: 14px;
+      margin: 6px 0 0;
+    }
+
+    @media (max-width: 1080px) {
+      .hero { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .filters { justify-content: flex-start; }
+    }
+
+    @media (max-width: 620px) {
+      .app { padding: 14px; }
+      .hero { padding: 20px; border-radius: 22px; }
+      .task-card { grid-template-columns: 1fr; }
+      .task-actions { grid-template-columns: repeat(2, 1fr); }
+      .day-grid { grid-template-columns: repeat(3, 1fr); }
+      .two-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">9-Day Dhul Hijjah Proof System</span>
+        <h1>Daily Proof Builder</h1>
+        <p>
+          A simple tracker for worship, Data Science, Cybersecurity, character, reminders, and proof.
+          It does not lock topics. You choose the current topic, but every session must produce proof.
+        </p>
+        <div class="warning">
+          Adjust all times according to your local salah timetable. Browser reminders work only while this page is open and notifications are allowed.
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-row">
+          <span>Overall progress</span>
+          <span id="overall-count">0/0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="overall-progress"></div>
+        </div>
+        <div class="button-row">
+          <button class="btn-green" id="enable-reminders">Enable reminders</button>
+          <button class="btn-white" id="export-proof">Export proof</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="stack">
+        <section class="card">
+          <h2>Choose day</h2>
+          <div class="day-grid" id="day-grid"></div>
+        </section>
+
+        <section class="card">
+          <h2>Today score</h2>
+          <div><span class="score-number" id="today-percent">0%</span> <span class="small-text">done</span></div>
+          <div class="progress-track">
+            <div class="progress-fill" id="today-progress"></div>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><strong id="stat-total">0</strong><br>Tasks</div>
+            <div class="mini-stat"><strong id="stat-done">0</strong><br>Done</div>
+            <div class="mini-stat"><strong id="stat-missed">0</strong><br>Missed</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>System rule</h2>
+          <p class="small-text">
+            Topic flexibility is allowed. Proof is not optional. If you cannot write what you produced, the session was not completed.
+          </p>
+        </section>
+      </aside>
+
+      <section class="stack">
+        <section class="card top-panel">
+          <div>
+            <h2 id="day-title">Day 1</h2>
+            <p class="small-text" id="day-note"></p>
+          </div>
+          <div class="filters" id="filters"></div>
+        </section>
+
+        <section id="task-list"></section>
+      </section>
+
+      <aside class="stack">
+        <section class="card">
+          <h2>Submit output proof</h2>
+
+          <label for="task-select">Task</label>
+          <select id="task-select"></select>
+
+          <div class="hint-box" id="selected-output"></div>
+          <p class="small-text"><strong>Meaning:</strong> this is not a button. It tells you the exact evidence you must write after finishing the task.</p>
+
+          <label for="actual-topic" id="topic-label">What did you study or do?</label>
+          <input id="actual-topic" placeholder="Example: current DS topic, dua list, legal lab, reflection..." />
+
+          <label for="output-text" id="output-label">Write your proof / reflection</label>
+          <textarea id="output-text" placeholder="Example: I completed the task and wrote the exact proof here."></textarea>
+          <p class="small-text" id="proof-helper">Write what proves the task was completed. For worship, write a short reflection or dua focus. For study, write the actual output you created.</p>
+
+          <label for="proof-link">Proof link / file note / screenshot reference</label>
+          <input id="proof-link" placeholder="Paste link or describe where the proof is saved" />
+
+          <div class="two-cols">
+            <div>
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty">
+                <option>Easy</option>
+                <option selected>Medium</option>
+                <option>Hard</option>
+              </select>
+            </div>
+            <div>
+              <label for="status">Status</label>
+              <select id="status">
+                <option selected>Done</option>
+                <option>Delayed</option>
+                <option>Missed</option>
+                <option>Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-green" style="width:100%; margin-top: 14px;" id="save-proof">Save proof</button>
+        </section>
+
+        <section class="card">
+          <h2>Daily proof</h2>
+          <p class="small-text">Answer the night question: can you prove today was not wasted?</p>
+          <textarea id="daily-proof" placeholder="Today I completed..."></textarea>
+        </section>
+
+        <section class="card">
+          <h2>3-day post-Eid continuation</h2>
+          <ol class="post-eid-list">
+            <li><strong>Day +1:</strong> Review all proof logs and choose one weak habit to keep fixing.</li>
+            <li><strong>Day +2:</strong> Continue one Data Science session and one Cybersecurity session with proof.</li>
+            <li><strong>Day +3:</strong> Build a normal weekly routine from what worked.</li>
+          </ol>
+        </section>
+
+        <section class="card" style="background:#fef2f2; border-color:#fecaca;">
+          <h2 style="color:#991b1b;">Reset zone</h2>
+          <p class="small-text" style="color:#991b1b;">Only use this when testing or starting fresh.</p>
+          <button class="btn-red" id="reset-data">Reset all data</button>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dhul_hijjah_proof_tracker_html_v1";
+
+    const days = [
+      {
+        day: 1,
+        title: "Day 1",
+        note: "Start clean. Keep the routine simple and prove the work.",
+        tasks: [
+          { id: "d1-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 20 min + morning adhkar", output: "Write one short spiritual lesson or dua focus." },
+          { id: "d1-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Write 10 examples or notes from today's topic." },
+          { id: "d1-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Walk / help family + avoid useless scrolling", output: "Name the bad habit you cut today." },
+          { id: "d1-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Write 5 key definitions from today's topic." },
+          { id: "d1-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Istighfar 100x + one lesson learned", output: "Write one sentence proving today was not wasted." }
+        ]
+      },
+      {
+        day: 2,
+        title: "Day 2",
+        note: "Build the dua list early. Do not leave Arafah preparation until the last minute.",
+        tasks: [
+          { id: "d2-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 20 min + write your Arafah dua list", output: "Add at least 5 dua items." },
+          { id: "d2-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Complete one practical exercise and document what you did." },
+          { id: "d2-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Give charity, even if small", output: "Record what you gave or who you helped." },
+          { id: "d2-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Practice one safe/legal exercise and write a short summary." },
+          { id: "d2-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Review sins to reduce", output: "Pick exactly one sin or habit to fight tomorrow." }
+        ]
+      },
+      {
+        day: 3,
+        title: "Day 3 ✓ Checkpoint",
+        note: "Checkpoint: review Days 1–2. If proof is missing, recover before moving forward.",
+        tasks: [
+          { id: "d3-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 20 min + 2 rak'ah Duha", output: "Write what you asked Allah to improve in you." },
+          { id: "d3-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Improve one file, notebook, or concept explanation. Note 3 observations." },
+          { id: "d3-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Read Islamic reminder 10 min", output: "Write one reminder that hit you." },
+          { id: "d3-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Draw or write one simple process diagram from today's topic." },
+          { id: "d3-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Gratitude journal", output: "Write 3 things Allah gave you today." }
+        ]
+      },
+      {
+        day: 4,
+        title: "Day 4",
+        note: "The middle days separate intention from discipline. Produce visible work.",
+        tasks: [
+          { id: "d4-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 25 min + adhkar", output: "Write one ayah, benefit, or dua focus." },
+          { id: "d4-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Produce one visible result: chart, table, model, cleaned file, or written solution." },
+          { id: "d4-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Give sadaqah or help someone practically", output: "Record the action, not the amount." },
+          { id: "d4-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Summarize 5 key lessons from today's topic in your own words." },
+          { id: "d4-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Make dua for your parents and family by name", output: "Write who you made dua for." }
+        ]
+      },
+      {
+        day: 5,
+        title: "Day 5",
+        note: "Choose silence over noise. The timetable fails if your phone controls you.",
+        tasks: [
+          { id: "d5-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 25 min + dua", output: "Add one new dua to your list." },
+          { id: "d5-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Solve one worked example or explain one concept clearly in writing." },
+          { id: "d5-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Reduce music, gossip, and distractions", output: "Write the exact distraction you resisted." },
+          { id: "d5-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Explain one security concept with a real-world example in your own words." },
+          { id: "d5-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Istighfar 100x", output: "Write one mistake you will not repeat tomorrow." }
+        ]
+      },
+      {
+        day: 6,
+        title: "Day 6 ✓ Checkpoint",
+        note: "Checkpoint: review Days 4–5. Missing proof means the task was not completed.",
+        tasks: [
+          { id: "d6-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 25 min + Duha prayer", output: "Write one change you want Allah to put in your character." },
+          { id: "d6-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Build or improve one small practical project piece. Document what changed." },
+          { id: "d6-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Charity + honest self-check", output: "Answer: am I hitting my minimums? Where am I lying to myself?" },
+          { id: "d6-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Study your current Cybersecurity priority topic ethically", output: "Write how today's concept protects a real system." },
+          { id: "d6-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Write what you improved this week", output: "Be specific. No vague self-praise." }
+        ]
+      },
+      {
+        day: 7,
+        title: "Day 7",
+        note: "Prepare Arafah before Arafah. A serious dua list is not written in panic.",
+        tasks: [
+          { id: "d7-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 30 min + adhkar", output: "Write one focus area for repentance." },
+          { id: "d7-ds", start: "06:30", end: "08:00", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic", output: "Compare two concepts or methods from today's topic with real examples." },
+          { id: "d7-char", start: "14:00", end: "15:00", block: "Afternoon", category: "Character", title: "Write your Arafah dua list", output: "Include deen, akhirah, family, future, rizq, knowledge, discipline, forgiveness." },
+          { id: "d7-cyber", start: "20:00", end: "21:00", block: "Evening", category: "Cybersecurity", title: "Complete a beginner legal lab or written exercise", output: "Summarize what you learned. Only use legal practice environments." },
+          { id: "d7-night", start: "22:00", end: "22:15", block: "Before sleep", category: "Reflection", title: "Make sincere tawbah tonight", output: "Repent specifically, not generally." }
+        ]
+      },
+      {
+        day: 8,
+        title: "Day 8 ✓ Final Review",
+        note: "Tomorrow is Arafah. Reduce load. Shift your heart toward worship.",
+        tasks: [
+          { id: "d8-fajr", start: "05:00", end: "06:00", block: "After Fajr", category: "Worship", title: "Qur'an 30 min + extra dhikr", output: "Write the one dua you refuse to forget tomorrow." },
+          { id: "d8-ds", start: "06:30", end: "07:30", block: "Morning", category: "Data Science", title: "Study your current Data Science priority topic lightly", output: "Clean your notes/project and list 3 post-Eid improvements." },
+          { id: "d8-char", start: "14:00", end: "14:45", block: "Afternoon", category: "Character", title: "Light study only. Shift your heart toward Arafah", output: "Write the bad habit you will protect yourself from tomorrow." },
+          { id: "d8-cyber", start: "20:00", end: "20:45", block: "Evening", category: "Cybersecurity", title: "Revise only. No heavy new topics", output: "Write a 5-line summary of everything you covered this week." },
+          { id: "d8-night", start: "21:30", end: "21:45", block: "Before sleep", category: "Reflection", title: "Sleep early", output: "Write one sentence: my heart is ready for Arafah." }
+        ]
+      },
+      {
+        day: 9,
+        title: "Day 9 — Arafah",
+        note: "One of the greatest days of the year. Fast if you are not on Hajj and are able. Make your longest dua before Maghrib.",
+        tasks: [
+          { id: "d9-fajr", start: "05:00", end: "06:30", block: "After Fajr", category: "Worship", title: "Qur'an + long dua after Fajr", output: "Read your dua list and ask Allah clearly." },
+          { id: "d9-study", start: "06:30", end: "07:15", block: "Morning", category: "Study", title: "Handwritten review only", output: "30–45 minutes maximum. Then close all study." },
+          { id: "d9-worship", start: "12:00", end: "15:30", block: "Afternoon", category: "Worship", title: "Maximum dua + dhikr + fasting if able", output: "Write nothing long. Stay present." },
+          { id: "d9-dua", start: "15:30", end: "17:45", block: "Before Maghrib", category: "Longest Dua", title: "Make your longest dua of the day", output: "Use your written list: deen, akhirah, family, future, rizq, discipline, knowledge, forgiveness." },
+          { id: "d9-maghrib", start: "18:00", end: "19:00", block: "After Maghrib", category: "Gratitude", title: "Thank Allah, break fast, light reflection", output: "Prepare your heart for Eid." },
+          { id: "d9-night", start: "21:00", end: "21:30", block: "Before sleep", category: "Reflection", title: "Tawbah + post-Eid plan", output: "Write your plan: deen, skills, habits, goals." }
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let selectedDay = state.selectedDay || 1;
+    let activeTaskId = days[0].tasks[0].id;
+    let activeFilter = "All";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { logs: {}, dailyProof: {}, selectedDay: 1, reminders: true, notified: {} };
+      } catch (error) {
+        return { logs: {}, dailyProof: {}, selectedDay: 1, reminders: true, notified: {} };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getDay() {
+      return days.find(d => d.day === selectedDay) || days[0];
+    }
+
+    function getAllTasks() {
+      return days.flatMap(day => day.tasks);
+    }
+
+    function getTaskById(taskId) {
+      return getAllTasks().find(task => task.id === taskId);
+    }
+
+    function slugCategory(category) {
+      return category.toLowerCase().replaceAll(" ", "-");
+    }
+
+    function minutesFromTime(time) {
+      const parts = time.split(":").map(Number);
+      return parts[0] * 60 + parts[1];
+    }
+
+    function nowMinutes() {
+      const d = new Date();
+      return d.getHours() * 60 + d.getMinutes();
+    }
+
+    function computeAutoStatus(task) {
+      const log = state.logs[task.id];
+      if (log && log.status) return log.status;
+      if (nowMinutes() > minutesFromTime(task.end)) return "Missed";
+      return "Pending";
+    }
+
+    function setSelectedDay(dayNumber) {
+      selectedDay = dayNumber;
+      state.selectedDay = dayNumber;
+      activeFilter = "All";
+      activeTaskId = getDay().tasks[0].id;
+      saveState();
+      render();
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      render();
+    }
+
+    function setActiveTask(taskId) {
+      activeTaskId = taskId;
+      fillFormFromLog(taskId);
+      renderSelectedOutput();
+    }
+
+    function fillFormFromLog(taskId) {
+      const log = state.logs[taskId] || {};
+      document.getElementById("actual-topic").value = log.actualTopic || "";
+      document.getElementById("output-text").value = log.outputText || "";
+      document.getElementById("proof-link").value = log.proof || "";
+      document.getElementById("difficulty").value = log.difficulty || "Medium";
+      document.getElementById("status").value = log.status || "Done";
+    }
+
+    function clearForm() {
+      document.getElementById("actual-topic").value = "";
+      document.getElementById("output-text").value = "";
+      document.getElementById("proof-link").value = "";
+      document.getElementById("difficulty").value = "Medium";
+      document.getElementById("status").value = "Done";
+    }
+
+    function saveProof() {
+      const task = getTaskById(activeTaskId);
+      if (!task) return;
+
+      const actualTopic = document.getElementById("actual-topic").value.trim();
+      const outputText = document.getElementById("output-text").value.trim();
+      const selectedStatus = document.getElementById("status").value;
+
+      if (selectedStatus === "Done" && outputText.length < 12) {
+        alert("Write real proof first. A Done task needs a clear output, not an empty tick.");
+        document.getElementById("output-text").focus();
+        return;
+      }
+
+      if ((task.category === "Data Science" || task.category === "Cybersecurity") && selectedStatus === "Done" && !actualTopic) {
+        alert("Write the topic you studied. Flexible topic does not mean empty topic.");
+        document.getElementById("actual-topic").focus();
+        return;
+      }
+
+      state.logs[activeTaskId] = {
+        actualTopic,
+        outputText,
+        proof: document.getElementById("proof-link").value.trim(),
+        difficulty: document.getElementById("difficulty").value,
+        status: selectedStatus,
+        completedAt: new Date().toLocaleString(),
+        taskTitle: task.title,
+        category: task.category,
+        outputRequired: task.output
+      };
+
+      saveState();
+      clearForm();
+      render();
+    }
+
+    function quickStatus(taskId, status) {
+      const task = getTaskById(taskId);
+      const current = state.logs[taskId] || {};
+
+      state.logs[taskId] = {
+        ...current,
+        status,
+        completedAt: status === "Done" ? new Date().toLocaleString() : current.completedAt || "",
+        taskTitle: task.title,
+        category: task.category,
+        outputRequired: task.output
+      };
+
+      saveState();
+      render();
+    }
+
+    function saveDailyProof() {
+      state.dailyProof[selectedDay] = document.getElementById("daily-proof").value;
+      saveState();
+    }
+
+    function requestNotifications() {
+      if (!("Notification" in window)) {
+        alert("Your browser does not support notifications.");
+        return;
+      }
+
+      Notification.requestPermission().then(permission => {
+        if (permission === "granted") {
+          new Notification("Reminders enabled", {
+            body: "You will be reminded 10 minutes before and at task start time while this page is open."
+          });
+        }
+      });
+    }
+
+    function runReminderCheck() {
+      if (!("Notification" in window)) return;
+      if (Notification.permission !== "granted") return;
+
+      const current = nowMinutes();
+      const todayKey = new Date().toDateString();
+      const day = getDay();
+
+      day.tasks.forEach(task => {
+        const log = state.logs[task.id];
+        if (log && log.status === "Done") return;
+
+        const start = minutesFromTime(task.start);
+        const tenBeforeKey = `${todayKey}-${task.id}-10`;
+        const startKey = `${todayKey}-${task.id}-start`;
+
+        if (current === start - 10 && !state.notified[tenBeforeKey]) {
+          new Notification(`10 minutes: ${task.category}`, {
+            body: `${task.title}. Output: ${task.output}`
+          });
+          state.notified[tenBeforeKey] = true;
+          saveState();
+        }
+
+        if (current === start && !state.notified[startKey]) {
+          new Notification(`Start now: ${task.category}`, {
+            body: `${task.title}. Submit proof after completion.`
+          });
+          state.notified[startKey] = true;
+          saveState();
+        }
+      });
+    }
+
+    function exportProof() {
+      const payload = {
+        app: "Dhul Hijjah Daily Proof Builder",
+        exportedAt: new Date().toISOString(),
+        logs: state.logs,
+        dailyProof: state.dailyProof
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "dhul-hijjah-proof-log.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetData() {
+      const ok = confirm("Reset all saved task logs and proof? This cannot be undone.");
+      if (!ok) return;
+      state = { logs: {}, dailyProof: {}, selectedDay: 1, reminders: true, notified: {} };
+      selectedDay = 1;
+      activeFilter = "All";
+      activeTaskId = days[0].tasks[0].id;
+      saveState();
+      render();
+    }
+
+    function renderDayGrid() {
+      const container = document.getElementById("day-grid");
+      container.innerHTML = "";
+
+      days.forEach(day => {
+        const btn = document.createElement("button");
+        btn.className = `day-btn ${day.day === selectedDay ? "active" : ""}`;
+        btn.textContent = `Day ${day.day}`;
+        btn.onclick = () => setSelectedDay(day.day);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderFilters() {
+      const day = getDay();
+      const categories = ["All", ...new Set(day.tasks.map(task => task.category))];
+      const container = document.getElementById("filters");
+      container.innerHTML = "";
+
+      categories.forEach(category => {
+        const btn = document.createElement("button");
+        btn.className = `filter-btn ${category === activeFilter ? "active" : ""}`;
+        btn.textContent = category;
+        btn.onclick = () => setFilter(category);
+        container.appendChild(btn);
+      });
+    }
+
+    function renderTaskSelect() {
+      const day = getDay();
+      const select = document.getElementById("task-select");
+      select.innerHTML = "";
+
+      day.tasks.forEach(task => {
+        const option = document.createElement("option");
+        option.value = task.id;
+        option.textContent = `${task.start} · ${task.category}`;
+        select.appendChild(option);
+      });
+
+      if (!day.tasks.some(task => task.id === activeTaskId)) {
+        activeTaskId = day.tasks[0].id;
+      }
+
+      select.value = activeTaskId;
+      renderSelectedOutput();
+    }
+
+    function renderSelectedOutput() {
+      const task = getTaskById(activeTaskId);
+      const box = document.getElementById("selected-output");
+      box.textContent = "";
+      if (!task) return;
+
+      const strong = document.createElement("strong");
+      strong.textContent = "Expected proof: ";
+      box.appendChild(strong);
+      box.appendChild(document.createTextNode(task.output));
+      renderProofHelper(task);
+    }
+
+    function renderProofHelper(task) {
+      const topicLabel = document.getElementById("topic-label");
+      const outputLabel = document.getElementById("output-label");
+      const helper = document.getElementById("proof-helper");
+      const outputBox = document.getElementById("output-text");
+      if (!topicLabel || !outputLabel || !helper || !outputBox || !task) return;
+
+      if (task.category === "Worship" || task.category === "Reflection" || task.category === "Longest Dua" || task.category === "Gratitude") {
+        topicLabel.textContent = "What did you complete?";
+        outputLabel.textContent = "Write your worship proof / reflection";
+        outputBox.placeholder = "Example: I read Qur'an for 20 minutes and wrote one lesson: I need more patience and sincerity in salah.";
+        helper.textContent = "For worship, you are not producing a file. Your proof is a short reflection, dua focus, lesson learned, gratitude note, or repentance point.";
+      } else if (task.category === "Character") {
+        topicLabel.textContent = "What character action did you do?";
+        outputLabel.textContent = "Write your character proof";
+        outputBox.placeholder = "Example: I avoided useless scrolling from 2–3 PM and helped my family with one task.";
+        helper.textContent = "For character tasks, proof means the exact action you did or the bad habit you resisted.";
+      } else if (task.category === "Data Science") {
+        topicLabel.textContent = "What Data Science topic did you study?";
+        outputLabel.textContent = "Write your Data Science output";
+        outputBox.placeholder = "Example: I practiced pandas filtering and wrote 10 notes/examples from my current topic.";
+        helper.textContent = "For Data Science, proof means notes, code, examples, a chart, a cleaned file, a model, or a written explanation.";
+      } else if (task.category === "Cybersecurity") {
+        topicLabel.textContent = "What Cybersecurity topic did you study?";
+        outputLabel.textContent = "Write your Cybersecurity output";
+        outputBox.placeholder = "Example: I studied authentication and wrote 5 definitions: hashing, salt, session, token, MFA.";
+        helper.textContent = "For Cybersecurity, proof means definitions, notes, a safe lab summary, a diagram, or an explanation. Only legal practice.";
+      } else {
+        topicLabel.textContent = "What did you study or do?";
+        outputLabel.textContent = "Write your proof / reflection";
+        outputBox.placeholder = "Example: I completed the task and wrote the exact proof here.";
+        helper.textContent = "Write what proves the task was completed.";
+      }
+    }
+
+    function renderTaskList() {
+      const day = getDay();
+      const container = document.getElementById("task-list");
+      container.textContent = "";
+
+      const tasks = activeFilter === "All" ? day.tasks : day.tasks.filter(task => task.category === activeFilter);
+
+      tasks.forEach(task => {
+        const status = computeAutoStatus(task);
+        const log = state.logs[task.id];
+        const article = document.createElement("article");
+        article.className = "task-card";
+
+        const left = document.createElement("div");
+        const tags = document.createElement("div");
+        tags.className = "tags";
+
+        const timeTag = document.createElement("span");
+        timeTag.className = "tag";
+        timeTag.textContent = task.start + "–" + task.end;
+
+        const categoryTag = document.createElement("span");
+        categoryTag.className = "tag cat-" + slugCategory(task.category);
+        categoryTag.textContent = task.category;
+
+        const statusTag = document.createElement("span");
+        statusTag.className = "tag status-" + status.toLowerCase();
+        statusTag.textContent = status;
+
+        tags.appendChild(timeTag);
+        tags.appendChild(categoryTag);
+        tags.appendChild(statusTag);
+
+        const title = document.createElement("div");
+        title.className = "task-title";
+        title.textContent = task.block + ": " + task.title;
+
+        const output = document.createElement("div");
+        output.className = "output-box";
+        const outputStrong = document.createElement("strong");
+        outputStrong.textContent = "Expected proof: ";
+        output.appendChild(outputStrong);
+        output.appendChild(document.createTextNode(task.output));
+
+        left.appendChild(tags);
+        left.appendChild(title);
+        left.appendChild(output);
+
+        if (log && log.outputText) {
+          const submitted = document.createElement("div");
+          submitted.className = "submitted-box";
+          const submittedStrong = document.createElement("strong");
+          submittedStrong.textContent = "Submitted proof: ";
+          submitted.appendChild(submittedStrong);
+          submitted.appendChild(document.createTextNode(log.outputText));
+          left.appendChild(submitted);
+        }
+
+        const actions = document.createElement("div");
+        actions.className = "task-actions";
+
+        const submitBtn = document.createElement("button");
+        submitBtn.className = "btn-navy";
+        submitBtn.textContent = status === "Done" ? "Edit proof" : "Submit proof";
+        submitBtn.addEventListener("click", () => {
+          setActiveTask(task.id);
+          document.querySelector("aside.stack:last-child").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+
+        const secondBtn = document.createElement("button");
+        secondBtn.className = "btn-outline";
+        secondBtn.textContent = status === "Done" ? "Undo" : "Need proof";
+        secondBtn.addEventListener("click", () => {
+          if (status === "Done") {
+            quickStatus(task.id, "Pending");
+          } else {
+            setActiveTask(task.id);
+            alert("You must submit written proof before this task can count as Done.");
+            document.querySelector("aside.stack:last-child").scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        actions.appendChild(submitBtn);
+        actions.appendChild(secondBtn);
+        article.appendChild(left);
+        article.appendChild(actions);
+        container.appendChild(article);
+      });
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderStats() {
+      const day = getDay();
+      const total = day.tasks.length;
+      const done = day.tasks.filter(task => computeAutoStatus(task) === "Done").length;
+      const missed = day.tasks.filter(task => computeAutoStatus(task) === "Missed").length;
+      const percent = Math.round((done / total) * 100);
+
+      document.getElementById("today-percent").textContent = `${percent}%`;
+      document.getElementById("today-progress").style.width = `${percent}%`;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-done").textContent = done;
+      document.getElementById("stat-missed").textContent = missed;
+
+      const allTasks = getAllTasks();
+      const allDone = allTasks.filter(task => state.logs[task.id] && state.logs[task.id].status === "Done").length;
+      const overallPercent = Math.round((allDone / allTasks.length) * 100);
+
+      document.getElementById("overall-count").textContent = `${allDone}/${allTasks.length}`;
+      document.getElementById("overall-progress").style.width = `${overallPercent}%`;
+    }
+
+    function renderDayHeader() {
+      const day = getDay();
+      document.getElementById("day-title").textContent = day.title;
+      document.getElementById("day-note").textContent = day.note;
+    }
+
+    function renderDailyProof() {
+      const box = document.getElementById("daily-proof");
+      box.value = state.dailyProof[selectedDay] || "";
+    }
+
+    function render() {
+      renderDayGrid();
+      renderDayHeader();
+      renderFilters();
+      renderTaskSelect();
+      renderTaskList();
+      renderStats();
+      renderDailyProof();
+    }
+
+    document.getElementById("task-select").addEventListener("change", event => {
+      setActiveTask(event.target.value);
+    });
+
+    document.getElementById("save-proof").addEventListener("click", saveProof);
+    document.getElementById("daily-proof").addEventListener("input", saveDailyProof);
+    document.getElementById("enable-reminders").addEventListener("click", requestNotifications);
+    document.getElementById("export-proof").addEventListener("click", exportProof);
+    document.getElementById("reset-data").addEventListener("click", resetData);
+
+    setInterval(runReminderCheck, 30000);
+    setInterval(renderStats, 60000);
+
+    render();
+  </script>
+</body>
+</html>
